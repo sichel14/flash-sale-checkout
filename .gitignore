@@ -1,0 +1,32 @@
+# Build output
+target/
+build/
+*.class
+*.log
+
+# IDE / OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# Secrets and local env
+.env
+.env.*
+*.pem
+*.key
+
+# Terraform state (commit .terraform.lock.hcl, not state)
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+
+# Datasets and load-test output (never commit raw data)
+data/
+loadtest/out/
+
+# Personal Claude Code instructions, private notes, and settings
+CLAUDE.local.md
+docs/private/
+.claude/settings.local.json
