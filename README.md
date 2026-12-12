@@ -5,7 +5,7 @@ A microservice checkout system for flash-sale traffic, built to answer two quest
 1. How do different inventory-deduction strategies trade off throughput, tail latency, and correctness under a flash-sale spike?
 2. Can payments stay exactly-once, with a balanced double-entry ledger, when pods, Redis, Kafka, and the database fail mid-load?
 
-**Status:** work in progress. Every number published here will link to a run in [`docs/results/`](docs/results/) with its commit, environment, and command.
+**Status:** work in progress. Every number published here will link to a recorded run with its commit, environment, and command.
 
 ## Invariants
 
@@ -26,14 +26,8 @@ client ──> gateway ──> order-service ──sync──> inventory-service
               └──────────────┴──> reconciliation (CronJob)
 ```
 
-PostgreSQL per service, Redis for rate limiting and hot stock, Kafka for events (transactional outbox + saga). Details: [`docs/design.md`](docs/design.md).
+PostgreSQL per service, Redis for rate limiting and hot stock, Kafka for events (transactional outbox + saga).
 
 ## Stack
 
 Java 21 · Spring Boot · PostgreSQL · Redis · Kafka · k6 · Prometheus/Grafana · OpenTelemetry · Docker · Helm · Kubernetes (kind locally, EKS on AWS via Terraform) · GitHub Actions
-
-## Docs
-
-- [`docs/design.md`](docs/design.md): design, data model, experiments
-- [`docs/plan.md`](docs/plan.md): three-week build plan
-- [`docs/results/`](docs/results/): benchmark and chaos results, added as they are measured
