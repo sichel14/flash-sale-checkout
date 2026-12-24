@@ -33,6 +33,7 @@
 		<module>services/core</module>
 		<module>services/inventory</module>
 		<module>services/payment</module>
+		<module>services/waitingroom</module>
 	</modules>
 
 </project>
